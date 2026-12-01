@@ -5,7 +5,7 @@ import { Flag } from "./Flag";
 
 const toolsFor: Record<CountryCode, string[]> = {
   in: ["india-new-vs-old-tax-regime-calculator", "india-epf-calculator", "salary-raise-calculator"],
-  us: ["us-bonus-tax-calculator", "hourly-to-salary-calculator", "salary-raise-calculator"],
+  us: ["bonus-calculator", "hourly-to-salary-calculator", "salary-raise-calculator"],
   uk: ["salary-raise-calculator", "hourly-to-salary-calculator"],
   ca: ["salary-raise-calculator", "hourly-to-salary-calculator"],
   au: ["salary-raise-calculator", "hourly-to-salary-calculator"],

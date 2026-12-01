@@ -110,21 +110,29 @@ export const tools: ToolDef[] = [
     related: ["salary-raise-calculator"]
   },
   {
-    slug: "us-bonus-tax-calculator",
-    name: "Bonus Tax Calculator (US)",
+    slug: "bonus-calculator",
+    name: "Bonus Calculator",
     category: "Salary",
     flag: "us",
-    short: "See how much of your bonus you keep after federal tax and FICA.",
-    title: "US Bonus Tax Calculator 2026",
-    description: "Compare federal bonus withholding and tax using salary and filing status. State and local taxes are excluded; verify current IRS rules before using results.",
-    keywords: ["bonus tax calculator", "bonus after tax", "how much tax on bonus", "supplemental wages tax rate", "bonus withholding calculator"],
-    intro: "Bonuses feel heavily taxed because employers often withhold a flat 22% federal rate. Your real tax depends on your total income for the year. This calculator shows both the withholding and the true marginal cost of your bonus.",
-    steps: ["Enter your annual salary.", "Enter the bonus amount.", "Pick your filing status.", "Compare flat withholding with the tax you truly owe."],
-    formula: "Flat method: bonus × 22% (37% above $1M) + 7.65% FICA. Aggregate method: tax(salary + bonus) − tax(salary).",
-    example: "A $10,000 bonus on a $75,000 salary has about $2,200 federal withholding but a true federal cost near $2,200 as well, since the bonus sits in the 22% bracket.",
+    short: "Calculate bonus pay and estimate US tax withholding and take-home bonus.",
+    title: "Bonus Calculator – Calculate Bonus Pay & Taxes | Toolix",
+    description: "Calculate bonus pay and estimate US bonus tax withholding, Social Security, Medicare and take-home bonus with our free bonus calculator.",
+    keywords: ["bonus calculator", "bonus tax rate calculator", "pay raise calculator", "tax calculator on a bonus", "annual bonus calculator", "calculate bonus taxes", "bonus pay calculator", "commission tax calculator"],
+    intro: "Use this bonus calculator to work out a bonus from annual salary and a percentage, or enter a custom bonus. Then estimate 2026 US federal supplemental wage withholding, Social Security, Medicare, optional state/local withholding and take-home pay. The estimate runs in your browser.",
+    steps: ["Choose salary percentage or custom amount to calculate gross bonus.", "Enter regular wages and supplemental bonuses already paid this year.", "Optionally enter your own state/local withholding percentage.", "Review the estimated withholding breakdown and take-home bonus."],
+    formula: "Gross bonus = annual salary × bonus percentage ÷ 100. Federal withholding = eligible bonus portion × 22% + portion above the employer's $1 million supplemental wage threshold × 37%.",
+    example: "A $60,000 annual salary with a 10% bonus produces $60,000 × 10% = $6,000 gross bonus before estimated withholding.",
     faqs: [
-      { q: "Is a bonus taxed at a higher rate?", a: "No. It is taxed as ordinary income. Withholding may be higher or lower than what you owe, and you settle the difference at tax filing." },
-      { q: "What is the supplemental rate?", a: "22% for supplemental wages up to $1 million and 37% above." }
+      { q: "How do I calculate my annual bonus?", a: "Multiply annual salary by the bonus percentage and divide by 100. For example, $60,000 × 10% = $6,000." },
+      { q: "How much tax is withheld from a bonus in the USA?", a: "For 2026, the simplified federal percentage method uses 22% on supplemental wages up to the employer's $1 million annual threshold and 37% on the excess. Social Security and Medicare may also apply." },
+      { q: "Is a bonus taxed differently from regular salary?", a: "A bonus is generally taxable wage income. Employers may use a special withholding method, but withholding is not the final tax calculation." },
+      { q: "How do I calculate my bonus after tax?", a: "Subtract estimated federal, Social Security, Medicare, Additional Medicare and any state/local withholding from the gross bonus. This estimate uses simplified assumptions." },
+      { q: "Why is my bonus taxed at 22%?", a: "An employer may use the federal supplemental wage percentage method, which uses 22% for eligible supplemental wages below its annual threshold. Other permitted methods may produce different withholding." },
+      { q: "Does Social Security apply to bonuses?", a: "Usually yes, up to the 2026 Social Security wage base of $184,500. Wages already received during the year use up part of that limit." },
+      { q: "Does Medicare apply to bonuses?", a: "Generally yes. Employee Medicare withholding is 1.45% with no wage cap. Employers also withhold 0.9% Additional Medicare Tax after paying over $200,000 in wages for the year." },
+      { q: "Does the 22% bonus withholding rate mean I owe 22% tax?", a: "No. It is a withholding method, not your final tax rate. Your final federal income tax is figured on your full tax return." },
+      { q: "How does a bonus affect my take-home pay?", a: "Payroll withholding and payroll taxes reduce the amount paid to you. The exact amount depends on your year-to-date wages, other pay, employer method and state/local rules." },
+      { q: "Can I calculate my bonus using a percentage of salary?", a: "Yes. Enter annual salary and bonus percentage. The calculator multiplies salary by the percentage and divides by 100." }
     ],
     related: ["salary-raise-calculator", "hourly-to-salary-calculator"]
   },
@@ -145,7 +153,7 @@ export const tools: ToolDef[] = [
       { q: "Why is my net raise smaller than my gross raise?", a: "Part of the raise is taxed at your marginal rate, and social contributions apply too." },
       { q: "Does it work for monthly pay?", a: "Enter the annual amount. Divide the result by 12 for a monthly view." }
     ],
-    related: ["hourly-to-salary-calculator", "us-bonus-tax-calculator"]
+    related: ["hourly-to-salary-calculator", "bonus-calculator"]
   },
   {
     slug: "hourly-to-salary-calculator",
