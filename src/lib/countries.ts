@@ -1,7 +1,7 @@
 import { type TaxResult } from "./tax/types";
 import {
   indiaTax, usTax, ukTax, canadaTax, australiaTax, singaporeTax, uaeTax, irelandTax,
-  IN_NEW, IN_OLD, US_BRACKETS, CA_FED, CA_ON, CA_AB, AU, SG,
+  IN_NEW, IN_OLD, US_BRACKETS, CA_FED, CA_ON, CA_AB, AU, AU_SUPER_RATE, AU_SUPER_MAX_BASE_2026_27, australiaSuper, SG,
   type UsStatus, type CaProvince, type SgAge
 } from "./tax/countries";
 import type { Bracket } from "./tax/types";
@@ -198,32 +198,34 @@ export const countries: Country[] = [
     code: "au", slug: "australia", name: "Australia", demonym: "Australian", currency: "AUD", symbol: "A$", locale: "en-AU", region: "Oceania",
     taxYear: "2026-27 financial year", defaultSalary: 100000,
     salarySteps: [50000, 60000, 70000, 80000, 90000, 100000, 120000, 150000, 180000, 200000],
-    title: "Australia Take-Home Pay Calculator 2026-27",
-    h1: "Australia Salary After Tax Calculator 2026-27",
-    description: "Estimate Australian take-home pay for 2026-27 from salary and calculator inputs. Review modeled tax and Medicare results and verify current guidance before use.",
-    keywords: ["australia salary calculator", "take home pay calculator australia", "income tax calculator australia 2026-27", "salary after tax australia", "medicare levy calculator", "super guarantee calculator"],
+    title: "Australia Salary Calculator 2026 – Take Home Pay, Tax & Super",
+    h1: "Australia Take-Home Pay Calculator",
+    description: "Calculate Australian take-home pay after income tax and Medicare levy. Estimate weekly, fortnightly, monthly and annual salary with superannuation for the 2026-27 financial year.",
+    keywords: ["Australia take home pay calculator", "paycheck calculator Australia", "salary and super calculator", "salary paycheck calculator", "my take home salary", "estimate take home pay", "take home income calculator", "take home salary", "wage calculator", "fortnightly pay calculator"],
     intro: [
-      "This Australian pay calculator uses the 2026-27 resident tax rates, including the second tax rate cut from 16% to 15% that began on 1 July 2026. It applies the Low Income Tax Offset and the 2% Medicare levy to estimate your annual, monthly, fortnightly and weekly take-home pay.",
-      "Your employer pays the 12% superannuation guarantee on top of your salary, so it is shown as an extra line rather than deducted from your take-home pay."
+      "Estimate your take-home pay after Australian resident income tax and the Medicare levy for the 2026-27 financial year. Enter annual gross salary, then view your estimated net salary weekly, fortnightly, monthly or annually.",
+      "This wage calculator shows income tax and Medicare levy separately. Employer super is estimated separately and is not deducted from take-home pay."
     ],
     howItWorks: [
-      "Apply the resident rates: 0% to A$18,200, 15% to A$45,000, 30% to A$135,000, 37% to A$190,000 and 45% above.",
-      "Subtract the Low Income Tax Offset (up to A$700) where it applies.",
-      "Add the 2% Medicare levy, which phases in above A$28,011.",
-      "Subtract tax and Medicare from gross pay to find your net salary."
+      "Apply the 2026-27 Australian resident income tax rates to taxable income.",
+      "Apply the Low Income Tax Offset (LITO) where eligible.",
+      "Estimate the Medicare levy separately using the latest ATO-published 2025-26 single-resident thresholds; 2026-27 thresholds are not yet listed by the ATO.",
+      "Subtract modeled income tax and Medicare levy from annual gross salary. Employer super is not a deduction."
     ],
     faqs: [
-      { q: "How much tax do I pay on A$100,000 in Australia?", a: "In 2026-27 a resident on A$100,000 pays A$20,520 income tax plus A$2,000 Medicare levy, leaving A$77,480 or roughly A$6,457 a month." },
-      { q: "Is superannuation taken out of my take-home pay?", a: "No. The 12% super guarantee is paid by your employer on top of your salary unless you salary sacrifice." },
-      { q: "Does this include HECS-HELP or the Medicare Levy Surcharge?", a: "No. Add HELP repayments or the surcharge separately if they apply to you." },
-      { q: "What changes in 2027?", a: "The 15% rate is legislated to fall to 14% from 1 July 2027." }
+      { q: "How much tax do I pay on A$100,000 in Australia?", a: "Using this calculator's 2026-27 resident assumptions, an A$100,000 salary estimates A$20,520 income tax and A$2,000 Medicare levy, leaving A$77,480 a year before any unmodeled obligations." },
+      { q: "How do I estimate my take-home pay?", a: "Enter your annual gross salary. The calculator estimates income tax and the Medicare levy separately, then shows net take-home pay for weekly, fortnightly, monthly and annual periods." },
+      { q: "Does this salary and super calculator deduct employer super?", a: "No. Employer super is shown separately at 12% of eligible salary up to the 2026-27 maximum contribution base of A$270,830. It is not deducted from take-home pay; actual contributions depend on eligible earnings and your employment arrangement." },
+      { q: "Can I use this as a paycheck or wage calculator?", a: "Yes. Select weekly, fortnightly, monthly or annual to view the estimated take-home amount for that pay cycle while keeping annual gross salary as the input." },
+      { q: "Does my take-home salary include HELP repayments or the Medicare Levy Surcharge?", a: "No. HELP/HECS repayments, the Medicare Levy Surcharge, private-health-insurance rebates, exemptions and other personal adjustments are not included." },
+      { q: "Who are these Australian tax estimates for?", a: "The estimate assumes an Australian tax resident using the resident income tax rates, with the single/no-dependent Medicare levy threshold model. Non-residents, families and people eligible for Medicare exemptions may have different outcomes." }
     ],
     taxTableTitle: "2026-27 resident tax rates",
     taxTable: rowsFromBrackets(AU, "en-AU", "A$"),
     deductionsExplained: [
-      { name: "Income tax", text: "Progressive tax on taxable income, reduced by the Low Income Tax Offset." },
-      { name: "Medicare levy", text: "2% of taxable income funding Australia's public health system." },
-      { name: "Superannuation", text: "12% employer contribution paid into your super fund in addition to salary." }
+      { name: "Income tax", text: "Progressive 2026-27 resident rates, reduced by the Low Income Tax Offset where applicable." },
+      { name: "Medicare levy", text: "Estimated separately at the applicable rate using a single-resident, no-dependent threshold model; family thresholds and exemptions are not modeled." },
+      { name: "Superannuation", text: "A separate illustrative employer contribution at 12% of eligible salary up to the 2026-27 maximum contribution base of A$270,830; not included in take-home pay." }
     ]
   },
   {
@@ -358,4 +360,4 @@ export function pct(n: number, digits = 1): string {
   return `${(n * 100).toFixed(digits)}%`;
 }
 
-export { CA_ON, CA_AB, IN_OLD };
+export { AU_SUPER_RATE, AU_SUPER_MAX_BASE_2026_27, australiaSuper, CA_ON, CA_AB, IN_OLD };

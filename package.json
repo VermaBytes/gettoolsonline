@@ -8,6 +8,8 @@
     "build": "node scripts/clean-next-cache.mjs && next build",
     "start": "next start",
     "lint": "eslint .",
+    "test": "node --test tests/*.test.mjs",
+    "test:tax": "node --test tests/australia-tax.test.mjs",
     "new-tool": "node scripts/new-tool.mjs"
   },
   "dependencies": {
