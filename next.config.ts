@@ -5,6 +5,10 @@ const nextConfig: NextConfig = {
   trailingSlash: false,
   async redirects() {
     return [{
+      source: "/tools/us-bonus-tax-calculator",
+      destination: "/tools/bonus-calculator",
+      permanent: true
+    }, {
       source: "/:path*",
       has: [{ type: "host", value: "gettoolix.online" }],
       destination: "https://www.gettoolix.online/:path*",

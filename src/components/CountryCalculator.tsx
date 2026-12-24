@@ -1,9 +1,9 @@
 "use client";
 import { useMemo, useState } from "react";
-import { calculate, getCountryByCode, money, pct, type CountryCode, type Options } from "@/lib/countries";
+import { AU_SUPER_MAX_BASE_2026_27, AU_SUPER_RATE, australiaSuper, calculate, getCountryByCode, money, pct, type CountryCode, type Options } from "@/lib/countries";
 
-type Period = "year" | "month" | "week" | "day" | "hour";
-const periodDiv: Record<Period, number> = { year: 1, month: 12, week: 52, day: 260, hour: 2080 };
+type Period = "year" | "month" | "fortnight" | "week" | "day" | "hour";
+const periodDiv: Record<Period, number> = { year: 1, month: 12, fortnight: 26, week: 52, day: 260, hour: 2080 };
 
 export function CountryCalculator({ code, initial }: { code: CountryCode; initial?: number }) {
   const c = getCountryByCode(code);
@@ -14,27 +14,47 @@ export function CountryCalculator({ code, initial }: { code: CountryCode; initia
 
   const annual = useMemo(() => {
     const n = Number(value.replace(/,/g, ""));
-    return Number.isFinite(n) && n > 0 ? n * periodDiv[period] : 0;
-  }, [value, period]);
-  const r = useMemo(() => (annual > 0 ? calculate(code, annual, opts) : null), [annual, code, opts]);
+    if (!Number.isFinite(n) || n < 0) return 0;
+    return code === "au" ? n : n * periodDiv[period];
+  }, [value, period, code]);
+  const r = useMemo(() => (annual > 0 || code === "au" ? calculate(code, annual, opts) : null), [annual, code, opts]);
 
-  const views: { label: string; div: number }[] = [
-    { label: "Yearly", div: 1 }, { label: "Monthly", div: 12 }, { label: "Weekly", div: 52 }, { label: "Daily", div: 260 }, { label: "Hourly", div: 2080 }
-  ];
+  const views: { label: string; div: number }[] = code === "au"
+    ? [{ label: "Weekly", div: 52 }, { label: "Fortnightly", div: 26 }, { label: "Monthly", div: 12 }, { label: "Annual", div: 1 }]
+    : [{ label: "Yearly", div: 1 }, { label: "Monthly", div: 12 }, { label: "Weekly", div: 52 }, { label: "Daily", div: 260 }, { label: "Hourly", div: 2080 }];
+  const payFrequencyLabel = period === "year" ? "annually" : period === "fortnight" ? "fortnightly" : period === "month" ? "monthly" : period === "week" ? "weekly" : period;
+  const selectedNet = r ? r.net / periodDiv[period] : 0;
   const kindColor = { tax: "#e5484d", social: "#f5a524", other: "#8b5cf6" } as const;
 
   return (
     <div className="calc">
       <div className="calc-form">
         <div className="field">
-          <label htmlFor={`gross-${code}`}>{code === "in" ? "Salary / CTC" : "Gross salary"} ({c.currency})</label>
+          <label htmlFor={`gross-${code}`}>{code === "au" ? "Annual gross salary" : code === "in" ? "Salary / CTC" : "Gross salary"} ({c.currency})</label>
           <div className="input-row">
-            <input id={`gross-${code}`} inputMode="decimal" value={value} onChange={(e) => setValue(e.target.value.replace(/[^0-9.,]/g, ""))} />
-            <select aria-label="Pay period" value={period} onChange={(e) => setPeriod(e.target.value as Period)}>
-              <option value="year">per year</option><option value="month">per month</option><option value="week">per week</option><option value="day">per day</option><option value="hour">per hour</option>
+            <input
+              id={`gross-${code}`}
+              type={code === "au" ? "number" : "text"}
+              inputMode="decimal"
+              min={code === "au" ? 0 : undefined}
+              step={code === "au" ? "any" : undefined}
+              value={value}
+              onChange={(e) => setValue(code === "au" ? e.target.value : e.target.value.replace(/[^0-9.,]/g, ""))}
+            />
+            <select aria-label={code === "au" ? "Take-home pay frequency" : "Pay period"} value={period} onChange={(e) => setPeriod(e.target.value as Period)}>
+              {code === "au" ? (
+                <>
+                  <option value="year">annually</option><option value="week">weekly</option><option value="fortnight">fortnightly</option><option value="month">monthly</option>
+                </>
+              ) : (
+                <>
+                  <option value="year">per year</option><option value="month">per month</option><option value="week">per week</option><option value="day">per day</option><option value="hour">per hour</option>
+                </>
+              )}
             </select>
           </div>
         </div>
+        {code === "au" && <button className="calc-reset" type="button" onClick={() => { setValue(String(c.defaultSalary)); setPeriod("year"); }}>Reset calculator</button>}
 
         {code === "in" && (
           <div className="field"><label htmlFor="regime">Tax regime</label>
@@ -79,24 +99,25 @@ export function CountryCalculator({ code, initial }: { code: CountryCode; initia
       <div className="calc-result" aria-live="polite">
         {r ? (<>
           <div className="net-hero">
-            <span className="net-label">Take-home pay · {c.taxYear}</span>
-            <strong>{money(r.net, c)}</strong>
-            <span className="net-sub">per year · {money(r.net / 12, c)} per month · keeps {pct(1 - r.effectiveRate)}</span>
+            <span className="net-label">{code === "au" ? `Estimated take-home pay · ${payFrequencyLabel}` : `Take-home pay · ${c.taxYear}`}</span>
+            <strong>{money(code === "au" ? selectedNet : r.net, c, code === "au" ? 2 : 0)}</strong>
+            <span className="net-sub">{code === "au" ? `${money(r.net, c)} annually · ${c.taxYear}` : `per year · ${money(r.net / 12, c)} per month`} · keeps {pct(1 - r.effectiveRate)}</span>
           </div>
           <div className="bar" role="img" aria-label="Share of gross pay">
-            <span style={{ width: `${(r.net / r.gross) * 100}%`, background: "#18a96b" }} />
-            {r.lines.map((l) => <span key={l.label} style={{ width: `${(l.amount / r.gross) * 100}%`, background: kindColor[l.kind] }} />)}
+            <span style={{ width: `${r.gross > 0 ? (r.net / r.gross) * 100 : 0}%`, background: "#18a96b" }} />
+            {r.lines.map((l) => <span key={l.label} style={{ width: `${r.gross > 0 ? (l.amount / r.gross) * 100 : 0}%`, background: kindColor[l.kind] }} />)}
           </div>
           <div className="views">
-            {views.map((v) => (<div key={v.label}><small>{v.label}</small><b>{money(r.net / v.div, c, v.div >= 52 ? 2 : 0)}</b></div>))}
+            {views.map((v) => (<div key={v.label}><small>{v.label}</small><b>{money(r.net / v.div, c, code === "au" || v.div >= 52 ? 2 : 0)}</b></div>))}
           </div>
           <table className="breakdown">
             <tbody>
               <tr><th>Gross pay</th><td>{money(r.gross, c)}</td><td>100%</td></tr>
-              {r.lines.map((l) => (<tr key={l.label}><th><i style={{ background: kindColor[l.kind] }} />{l.label}</th><td>−{money(l.amount, c)}</td><td>{pct(l.amount / r.gross)}</td></tr>))}
-              <tr className="total"><th>Net pay</th><td>{money(r.net, c)}</td><td>{pct(r.net / r.gross)}</td></tr>
+              {r.lines.map((l) => (<tr key={l.label}><th><i style={{ background: kindColor[l.kind] }} />{l.label}</th><td>−{money(l.amount, c)}</td><td>{pct(r.gross > 0 ? l.amount / r.gross : 0)}</td></tr>))}
+              <tr className="total"><th>Net pay</th><td>{money(r.net, c)}</td><td>{pct(r.gross > 0 ? r.net / r.gross : 0)}</td></tr>
             </tbody>
           </table>
+          {code === "au" && <p className="au-super"><b>Employer super estimate (on top)</b><span>{money(australiaSuper(r.gross), c)} annually · {pct(AU_SUPER_RATE, 0)} up to {money(AU_SUPER_MAX_BASE_2026_27, c)} eligible salary</span><small>Not deducted from take-home pay. Actual super depends on eligible earnings and your employment arrangement.</small></p>}
           <div className="chips"><span>Average tax rate <b>{pct(r.effectiveRate)}</b></span><span>Marginal rate <b>{pct(r.marginalRate)}</b></span></div>
           {r.notes?.map((n) => <p key={n} className="note">{n}</p>)}
         </>) : <p className="note">Enter a salary greater than zero to see your take-home pay.</p>}

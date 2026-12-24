@@ -1,7 +1,7 @@
-export function Faq({ items }: { items: { q: string; a: string }[] }) {
+export function Faq({ items, title = "Frequently asked questions" }: { items: { q: string; a: string }[]; title?: string }) {
   return (
     <section className="content-block" aria-labelledby="faq-h">
-      <h2 id="faq-h">Frequently asked questions</h2>
+      <h2 id="faq-h">{title}</h2>
       {items.map((f) => (
         <details key={f.q} className="faq-item"><summary>{f.q}</summary><p>{f.a}</p></details>
       ))}

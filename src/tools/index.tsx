@@ -13,7 +13,7 @@ export const toolComponents: Record<string, ComponentType> = {
   "india-epf-calculator": IndiaEpfTool,
   "uae-gratuity-calculator": UaeGratuityTool,
   "singapore-cpf-calculator": SingaporeCpfTool,
-  "us-bonus-tax-calculator": UsBonusTool,
+  "bonus-calculator": UsBonusTool,
   "salary-raise-calculator": SalaryRaiseTool,
   "hourly-to-salary-calculator": HourlySalaryTool,
   // <<NEW_TOOL_MAP>>

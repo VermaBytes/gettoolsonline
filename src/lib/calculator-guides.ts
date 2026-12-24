@@ -38,12 +38,12 @@ export const calculatorGuides: Record<string, CalculatorGuide> = {
       "Worked example: enter a monthly salary and age band, then compare the displayed employee and employer amounts with a payslip or the official CPF calculator. Change one assumption at a time to understand its modeled effect. For an actual payroll or benefits decision, verify current rates and wage limits with CPF Board and your employer rather than relying on this projection alone."
     ]
   },
-  "us-bonus-tax-calculator": {
-    lastUpdated: "2026-11-21", sourceNote: "Official IRS references and verification date have not yet been confirmed; figures are estimates based on the model described above.",
+  "bonus-calculator": {
+    lastUpdated: "2026-12-01", sourceNote: "2026 IRS Publication 15 and Social Security Administration 2026 contribution and benefit base; see linked official sources on the page.",
     explanation: [
-      "The calculator compares two modeled federal bonus withholding/tax views using annual salary, bonus amount and filing status. The flat method applies the configured supplemental withholding logic, while the aggregate method compares the modeled tax with and without the bonus. The result also displays FICA and an estimated amount kept. These are distinct concepts: withholding during payroll is not necessarily the final tax owed on a return.",
-      "The page excludes state and local taxes, as stated beside the result. It does not model every deduction, credit, other income source or payroll adjustment. The selected filing status and input salary are assumptions supplied by the user. A result can therefore differ from a payslip, employer withholding or final tax calculation, especially when circumstances are more complex than the fields available here.",
-      "Worked example: enter the salary and bonus from a scenario, select the applicable filing status and compare the two displayed methods. Review the withholding and estimated tax separately instead of treating either as a final bill. Confirm current IRS guidance and payroll treatment before making decisions; this tool is a planning aid, not tax advice or a tax return calculation."
+      "The tool calculates a gross bonus from annual salary and percentage or accepts a custom amount. Its withholding estimate uses 2026 federal supplemental wage percentage rates, Social Security and Medicare assumptions, and an optional user-entered state/local percentage. All entries are processed in the browser.",
+      "This is a simplified estimate. Payroll may use another permitted federal method, state and local rules vary, and a final tax return includes details not represented here. Year-to-date wage inputs affect payroll withholding thresholds. Confirm the year's limits and your payroll records before relying on an estimate.",
+      "Worked example: $60,000 annual salary × 10% = $6,000 gross bonus. With no earlier wages or supplemental pay, the calculator estimates federal withholding of $1,320, Social Security of $372, Medicare of $87, and take-home of $4,221 before optional state/local withholding."
     ]
   },
   "salary-raise-calculator": {

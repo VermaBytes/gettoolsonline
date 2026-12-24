@@ -1,4 +1,4 @@
-import { type Bracket, type Line, type TaxResult, finish, progressive, marginalOf } from "./types";
+import { type Bracket, type Line, type TaxResult, finish, progressive, marginalOf, round2 } from "./types";
 
 /* ------------------------------------------------------------------ */
 /* INDIA — FY 2026-27 (AY 2027-28)                                     */
@@ -207,6 +207,14 @@ export const AU: Bracket[] = [
   { upTo: 18200, rate: 0 }, { upTo: 45000, rate: 0.15 }, { upTo: 135000, rate: 0.30 },
   { upTo: 190000, rate: 0.37 }, { upTo: Infinity, rate: 0.45 }
 ];
+export const AU_MEDICARE_LEVY_THRESHOLDS_2025_26 = { lower: 28011, upper: 35013 } as const;
+export const AU_SUPER_RATE = 0.12;
+export const AU_SUPER_MAX_BASE_2026_27 = 270830;
+
+export function australiaSuper(gross: number): number {
+  return round2(Math.min(Math.max(0, gross), AU_SUPER_MAX_BASE_2026_27) * AU_SUPER_RATE);
+}
+
 export function australiaTax(opts: { gross: number }): TaxResult {
   const { gross } = opts;
   const tax0 = progressive(gross, AU);
@@ -215,18 +223,17 @@ export function australiaTax(opts: { gross: number }): TaxResult {
   else if (gross <= 45000) lito = 700 - (gross - 37500) * 0.05;
   else if (gross <= 66667) lito = 325 - (gross - 45000) * 0.015;
   const tax = Math.max(0, tax0 - lito);
+  const { lower: medicareLower, upper: medicareUpper } = AU_MEDICARE_LEVY_THRESHOLDS_2025_26;
   let medicare = 0;
-  if (gross > 35014) medicare = gross * 0.02;
-  else if (gross > 28011) medicare = (gross - 28011) * 0.1;
-  const super12 = gross * 0.12;
+  if (gross > medicareUpper) medicare = gross * 0.02;
+  else if (gross > medicareLower) medicare = (gross - medicareLower) * 0.1;
   const lines: Line[] = [
     { label: "Income tax (after LITO)", amount: tax, kind: "tax" },
     { label: "Medicare levy (2%)", amount: medicare, kind: "social" }
   ];
-  const marg = marginalOf(gross, AU) + (gross > 35014 ? 0.02 : 0);
+  const marg = marginalOf(gross, AU) + (gross > medicareUpper ? 0.02 : gross > medicareLower ? 0.1 : 0);
   return finish(gross, lines, marg, [
-    `Employer super guarantee of 12% (about A$${Math.round(super12).toLocaleString("en-AU")}) is paid on top and is not deducted from take-home pay.`,
-    "Resident rates for 2026-27: 15% on A$18,201–45,000 after the 1 July 2026 cut. No HELP debt or Medicare Levy Surcharge included."
+    `Resident estimate using 2025-26 Medicare thresholds (A$${medicareLower.toLocaleString("en-AU")}–A$${medicareUpper.toLocaleString("en-AU")}); no HELP, Medicare Levy Surcharge or personal deductions included.`
   ]);
 }
 
