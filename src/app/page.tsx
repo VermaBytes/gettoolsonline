@@ -9,27 +9,40 @@ import { JsonLd } from "@/components/JsonLd";
 import { Flag } from "@/components/Flag";
 
 export const metadata: Metadata = {
-  title: { absolute: "Toolix – Free Online Tools for Everyday Work" },
-  description: siteConfig.description,
-  alternates: { canonical: siteConfig.url }
+  title: { absolute: "GetToolix: Free Online Tools, Calculators & Utilities" },
+  description: "Explore browser-based tools for images, text, SEO and everyday calculations, plus salary calculators for eight countries. Find a tool for your task on GetToolix.",
+  keywords: ["free online tools", "online calculators", "image tools", "text tools", "SEO tools", "salary calculators"],
+  alternates: { canonical: siteConfig.url },
+  openGraph: {
+    type: "website",
+    title: "GetToolix: Free Online Tools, Calculators & Utilities",
+    description: "Explore browser-based tools for images, text, SEO and everyday calculations, plus salary calculators for eight countries. Find a tool for your task on GetToolix.",
+    url: siteConfig.url,
+    siteName: siteConfig.name
+  },
+  twitter: {
+    card: "summary",
+    title: "GetToolix: Free Online Tools, Calculators & Utilities",
+    description: "Explore browser-based tools for images, text, SEO and everyday calculations, plus salary calculators for eight countries. Find a tool for your task on GetToolix."
+  }
 };
 
 const faqs = [
-  { q: "Are the tools on Toolix free?", a: "Yes. The available tools are free to use." },
+  { q: "Are the tools on GetToolix free?", a: "Yes. The available tools are free to use." },
   { q: "Do I need to install software?", a: "No. Available tools run in your web browser, so you can use them without installing a desktop application." },
   { q: "Are my files uploaded?", a: "Image and text tools that support local processing work directly in your browser. Your selected files are not uploaded by those tools." },
-  { q: "Which salary calculators are available?", a: "Toolix includes salary and tax calculators for India, the United States, the United Kingdom, Canada, Australia, Singapore, the UAE and Ireland." }
+  { q: "Which salary calculators are available?", a: "GetToolix includes salary and tax calculators for India, the United States, the United Kingdom, Canada, Australia, Singapore, the UAE and Ireland." }
 ];
 
 export default function Home() {
-  const site = { "@context": "https://schema.org", "@type": "WebSite", name: siteConfig.name, url: siteConfig.url, description: siteConfig.description };
+  const site = { "@context": "https://schema.org", "@type": "WebSite", name: siteConfig.name, url: siteConfig.url, description: "Browser-based image, text, SEO and everyday calculator tools, plus salary calculators for eight countries." };
   const featured = onlineTools.filter((t) => t.status === "ready").slice(0, 8);
   return <main>
     <JsonLd data={[site, faqSchema(faqs)]} />
     <section className="hero"><div className="container">
       <span className="hero-eyebrow">TOOLS THAT MAKE EVERYDAY WORK EASIER</span>
-      <h1>Free online tools.<br/><span>Simple, fast, all in one place.</span></h1>
-      <p>Compress images, work with text, calculate everyday numbers and explore salary tools—all from one simple workspace.</p>
+      <h1>Free Online Tools and Salary Calculators</h1>
+      <p>Use GetToolix for browser-based image, text and SEO tools, everyday calculators, and salary estimates for eight countries.</p>
       <HomeExplorer />
       <div className="hero-trust"><span>✓ Free to use</span><span>✓ No installation</span><span>✓ Browser-based tools</span></div>
     </div></section>
@@ -54,8 +67,8 @@ export default function Home() {
       <div className="container"><div className="founder-note">
         <h2>From the Founder</h2>
         <div className="founder-note-copy">
-          <p>Toolix brings practical browser-based utilities and calculators together to make everyday digital tasks simpler. From working with images and text to exploring salary estimates, the goal is to help you get useful work done with clear, easy-to-use tools.</p>
-          <p>Built with care in Lakhimpur Kheri, Toolix is continually growing around what people need: straightforward experiences, helpful guidance, and transparent calculator estimates.</p>
+          <p>GetToolix brings practical browser-based utilities and calculators together for everyday digital tasks. Use image and text tools, SEO utilities, everyday calculators, or salary estimates for eight countries.</p>
+          <p>Built in Lakhimpur Kheri, GetToolix is growing around straightforward tools, helpful guidance, and transparent calculator estimates.</p>
           <p className="founder-note-byline"><strong>Shobhit Verma</strong><span>Lakhimpur Kheri, Uttar Pradesh, India</span></p>
         </div>
       </div></div>

@@ -50,7 +50,7 @@ export function UsBonusTool() {
   const setNumeric = (setter: (v: string) => void) => (event: React.ChangeEvent<HTMLInputElement>) => setter(event.target.value);
   const copyResults = async () => {
     if (!canCalculate) return;
-    const summary = `Toolix Bonus Calculator (${BONUS_TAX_YEAR})\nGross bonus: ${money(grossBonus)}\nFederal withholding: ${money(result.federal)}\nSocial Security: ${money(result.socialSecurity)}\nMedicare: ${money(result.medicare)}\nAdditional Medicare: ${money(result.additionalMedicare)}\nState/local estimate: ${money(result.stateLocal)}\nTotal estimated withholding: ${money(result.total)}\nEstimated take-home: ${money(result.takeHome)}\nEstimate only; withholding may differ from final tax liability.`;
+    const summary = `GetToolix US Bonus Calculator (${BONUS_TAX_YEAR})\nGross bonus: ${money(grossBonus)}\nFederal withholding: ${money(result.federal)}\nSocial Security: ${money(result.socialSecurity)}\nMedicare: ${money(result.medicare)}\nAdditional Medicare: ${money(result.additionalMedicare)}\nState/local estimate: ${money(result.stateLocal)}\nTotal estimated withholding: ${money(result.total)}\nEstimated take-home: ${money(result.takeHome)}\nEstimate only; withholding may differ from final tax liability.`;
     try {
       if (!navigator.clipboard?.writeText) throw new Error("Clipboard access is unavailable.");
       await navigator.clipboard.writeText(summary);
